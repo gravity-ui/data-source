@@ -122,6 +122,28 @@ describe.each(['plain', 'infinite'] as const)('keepPreviousError: %s', (type) =>
         s.client.clear();
     });
 
+    it('remembers a new error when a manual retry fails before rendering loading', async () => {
+        const s = setup();
+        await fail(s);
+        const response = s.next();
+        const error = new Error('Still unavailable');
+
+        await act(async () => {
+            const retry = s.view.result.current.refetch();
+            response.reject(error);
+            await retry;
+        });
+        expect(s.view.result.current.error).toBe(error);
+
+        s.next();
+        act(() => {
+            s.client.refetchQueries();
+        });
+        await waitFor(() => expect(s.view.result.current.isFetching).toBe(true));
+        expect(s.view.result.current.error).toBe(error);
+        s.client.clear();
+    });
+
     it('does not carry an error to a new key', async () => {
         const s = setup();
         await fail(s);

@@ -5,7 +5,8 @@ import type {QueryKey, QueryObserverResult} from '@tanstack/react-query';
 
 interface KeptError<TError> {
     key: string;
-    error: TError;
+    error: TError | null;
+    errorUpdateCount: number;
 }
 
 export const useKeepPreviousError = <TData, TError>(
@@ -14,17 +15,15 @@ export const useKeepPreviousError = <TData, TError>(
     queryKey: QueryKey,
 ): {state: QueryObserverResult<TData, TError>; forget: () => void} => {
     const keptError = React.useRef<KeptError<TError> | null>(null);
-    const forgotten = React.useRef(false);
     const [, rerender] = React.useReducer((value: number) => value + 1, 0);
     const key = hashKey(queryKey);
 
     const forget = React.useCallback(() => {
-        if (!keptError.current) {
+        if (!keptError.current || keptError.current.error === null) {
             return;
         }
 
-        keptError.current = null;
-        forgotten.current = true;
+        keptError.current = {...keptError.current, error: null};
         rerender();
     }, []);
 
@@ -32,17 +31,22 @@ export const useKeepPreviousError = <TData, TError>(
         keptError.current = null;
     }
 
-    if (state.status !== 'error') {
-        forgotten.current = false;
-    }
-
-    if (enabled && state.status === 'error' && !forgotten.current) {
-        keptError.current = {key, error: state.error};
+    if (
+        enabled &&
+        state.status === 'error' &&
+        keptError.current?.errorUpdateCount !== state.errorUpdateCount
+    ) {
+        keptError.current = {key, error: state.error, errorUpdateCount: state.errorUpdateCount};
     } else if (state.status === 'success') {
         keptError.current = null;
     }
 
-    if (enabled && state.status === 'pending' && keptError.current) {
+    if (
+        enabled &&
+        state.status === 'pending' &&
+        keptError.current &&
+        keptError.current.error !== null
+    ) {
         return {
             state: {
                 ...state,
