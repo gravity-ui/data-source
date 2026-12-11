@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.1](https://github.com/gravity-ui/data-source/compare/v0.11.0...v0.11.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **react-query:** keep refetch references stable across renders ([#67](https://github.com/gravity-ui/data-source/issues/67)) ([1c9e2c2](https://github.com/gravity-ui/data-source/commit/1c9e2c29df6c4db3f396d85ade7b530480ca975f))
+
 ## [0.11.0](https://github.com/gravity-ui/data-source/compare/v0.10.0...v0.11.0) (2026-12-03)
 
 
