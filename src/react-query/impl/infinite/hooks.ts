@@ -75,12 +75,17 @@ export const useInfiniteQueryData = <TDataSource extends AnyInfiniteQueryDataSou
         composedOptions.queryKey,
     );
 
+    const refetch = useMemo(
+        () => (isDisabled ? warnDisabledRefetch : wrapRefetch(state.refetch, forget)),
+        [isDisabled, state.refetch, forget],
+    );
+
     return {
         ...displayState,
         status: normalizeStatus(displayState.status, displayState.fetchStatus),
         data: transformedData,
         originalStatus: state.status,
         originalData: state.data,
-        refetch: isDisabled ? warnDisabledRefetch : wrapRefetch(state.refetch, forget),
+        refetch,
     } as DataSourceState<TDataSource>;
 };

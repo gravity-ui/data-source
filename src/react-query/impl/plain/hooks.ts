@@ -1,3 +1,5 @@
+import {useMemo} from 'react';
+
 import {type QueryObserverOptions, skipToken, useQuery} from '@tanstack/react-query';
 
 import type {
@@ -64,10 +66,15 @@ export const usePlainQueryData = <TDataSource extends AnyPlainQueryDataSource>(
         composedOptions.queryKey,
     );
 
+    const refetch = useMemo(
+        () => (isDisabled ? warnDisabledRefetch : wrapRefetch(state.refetch, forget)),
+        [isDisabled, state.refetch, forget],
+    );
+
     return {
         ...displayState,
         status: normalizeStatus(displayState.status, displayState.fetchStatus),
         originalStatus: state.status,
-        refetch: isDisabled ? warnDisabledRefetch : wrapRefetch(state.refetch, forget),
+        refetch,
     } as DataSourceState<TDataSource>;
 };
