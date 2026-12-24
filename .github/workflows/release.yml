@@ -8,10 +8,13 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Release from ${{ github.ref_name }}
-        uses: gravity-ui/release-action@v1
+        uses: gravity-ui/release-action@v2
         with:
           node-version: 24
           github-token: ${{ secrets.GRAVITY_UI_BOT_GITHUB_TOKEN }}
-          npm-token: ${{ secrets.GRAVITY_UI_BOT_NPM_TOKEN }}
