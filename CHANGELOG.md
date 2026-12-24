@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.2](https://github.com/gravity-ui/data-source/compare/v0.11.1...v0.11.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* configure trusted publishing ([#65](https://github.com/gravity-ui/data-source/issues/65)) ([c458a99](https://github.com/gravity-ui/data-source/commit/c458a997590bc96a1e7f63ea8e1c8214b52682bd))
+
 ## [0.11.1](https://github.com/gravity-ui/data-source/compare/v0.11.0...v0.11.1) (2026-12-11)
 
 
